@@ -5,6 +5,7 @@ import RecipePage from './pages/Recipes'
 import RecipeDetail from './pages/RecipeDetail'
 import AddRecipe from './pages/AddRecipe'
 import Login from './pages/Login'
+import ScrumPoker from './pages/ScrumPoker'
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, loading } = useAuth();
@@ -79,6 +80,7 @@ function App() {
                 <Link to="/" className="text-2xl font-semibold text-white">Pick Up Plants</Link>
                 <div className="hidden md:flex space-x-6">
                   <Link to="/recipes" className="text-white/80 hover:text-white transition-colors">Recipes</Link>
+                  <Link to="/scrum-poker" className="text-white/80 hover:text-white transition-colors">Scrum Poker</Link>
                   <Link to="/nutrition" className="text-white/80 hover:text-white transition-colors">Nutrition</Link>
                   <Link to="/lifestyle" className="text-white/80 hover:text-white transition-colors">Lifestyle</Link>
                   <Link to="/about" className="text-white/80 hover:text-white transition-colors">About</Link>
@@ -105,6 +107,7 @@ function App() {
           <div className="px-4 py-2">
             <div className="flex flex-col space-y-3">
               <Link to="/recipes" className="text-white/80 hover:text-white py-2">Recipes</Link>
+              <Link to="/scrum-poker" className="text-white/80 hover:text-white py-2">Scrum Poker</Link>
               <Link to="/nutrition" className="text-white/80 hover:text-white py-2">Nutrition</Link>
               <Link to="/lifestyle" className="text-white/80 hover:text-white py-2">Lifestyle</Link>
               <Link to="/about" className="text-white/80 hover:text-white py-2">About</Link>
@@ -118,6 +121,11 @@ function App() {
         <Route path="/recipes" element={
           <ProtectedRoute>
             <RecipePage />
+          </ProtectedRoute>
+        } />
+        <Route path="/scrum-poker" element={
+          <ProtectedRoute>
+            <ScrumPoker />
           </ProtectedRoute>
         } />
         <Route path="/recipe/:id" element={
